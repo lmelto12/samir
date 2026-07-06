@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday </title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+font-family:Arial, Helvetica, sans-serif;
+background:#ffdfe7;
+overflow-x:hidden;
+
+}
+
+/*---------------- Pantallas ----------------*/
+
+.screen{
+
+display:none;
+width:100%;
+min-height:100vh;
+padding: 20px 0;
+justify-content:center;
+align-items:center;
+
+flex-direction:column;
+
+}
+
+.active{
+
+display:flex;
+
+}
+
+/*---------------- Password ----------------*/
+
+.password-screen{
+
+background:#B9EBC1;
+
+}
+
+.keypad{
+
+display:grid;
+grid-template-columns:repeat(3,70px);
+gap:10px;
+margin-top:25px;
+
+}
+
+.key{
+
+height:65px;
+border:none;
+border-radius:15px;
+font-size:22px;
+cursor:pointer;
+background:#527D57;
+color:white;
+
+}
+
+.key:hover{
+
+background:#153B18;
+
+}
+
+.input-display{
+
+font-size:32px;
+letter-spacing:10px;
+margin-top:20px;
+
+}
+
+/*---------------- Juego ----------------*/
+
+.game-screen{
+    background:#B9EBC1;
+}
+.game-screen h2,
+.game-screen p{
+
+font-family:"Comic Sans MS";
+color:#153B18;
+
+}
+
+.game-box{
+
+position:relative;
+
+width:85%;
+max-width:760px;
+
+height:420px;
+
+background:#DFF2E0;
+
+border-radius:30px;
+
+overflow:hidden;
+
+border:1px solid #153B18;
+
+margin-top:25px;
+
+}
+
+#catchStar{
+
+position:absolute;
+border:none;
+background:none;
+cursor:pointer;
+font-size:65px;
+transition:.2s;
+left:0;
+top:0;
+
+}
+
+.score{
+
+position:absolute;
+
+top:15px;
+left:15px;
+
+background:white;
+
+padding:10px 18px;
+
+border-radius:25px;
+
+font-weight:bold;
+
+}
+
+/*---------------- Pastel ----------------*/
+
+.cake-screen{
+
+background:#B9EBC1;
+
+}
+
+.cake-scene{
+
+position:relative;
+
+width:260px;
+height:260px;
+
+margin-bottom:10px;
+
+}
+
+.plate{
+
+position:absolute;
+
+bottom:40px;
+left:20px;
+
+width:220px;
+height:10px;
+
+background:#fff;
+
+border:3px solid #4A2C17;
+
+border-radius:6px;
+
+opacity:0;
+
+animation:popIn .5s .2s forwards;
+
+}
+
+.layer{
+
+position:absolute;
+
+border:3px solid #4A2C17;
+
+border-radius:8px;
+
+opacity:0;
+
+transform-origin:bottom;
+
+}
+
+.layer-bottom{
+
+bottom:48px;
+left:45px;
+
+width:170px;
+height:70px;
+
+background:#6F4423;
+
+animation:growUp .5s .6s forwards;
+
+}
+
+.layer-mid{
+
+bottom:116px;
+left:60px;
+
+width:140px;
+height:55px;
+
+background:#8B5A2B;
+
+animation:growUp .5s 1.1s forwards;
+
+}
+
+.frosting{
+
+position:absolute;
+
+bottom:169px;
+left:65px;
+
+width:130px;
+height:38px;
+
+background:#FFF3E0;
+
+border:3px solid #4A2C17;
+
+border-radius:18px 18px 6px 6px;
+
+opacity:0;
+
+animation:popIn .5s 1.6s forwards;
+
+}
+
+.drip{
+
+position:absolute;
+
+bottom:-16px;
+
+width:18px;
+
+background:#FFF3E0;
+
+border:3px solid #4A2C17;
+
+border-top:none;
+
+border-radius:0 0 50% 50%;
+
+}
+
+.d1{left:4px;height:15px;}
+.d2{left:28px;height:24px;}
+.d3{left:52px;height:14px;}
+.d4{left:76px;height:23px;}
+.d5{left:100px;height:17px;}
+
+.candle{
+
+position:absolute;
+
+bottom:203px;
+left:122px;
+
+width:10px;
+height:32px;
+
+background:#fff;
+
+border:2px solid #4A2C17;
+
+border-radius:3px;
+
+opacity:0;
+
+animation:popIn .4s 2s forwards;
+
+}
+
+.wick{
+
+position:absolute;
+
+top:-6px;
+left:2px;
+
+width:3px;
+height:8px;
+
+background:#4A2C17;
+
+}
+
+.flame{
+
+position:absolute;
+
+top:-22px;
+left:-3px;
+
+width:14px;
+height:20px;
+background:radial-gradient(circle at 50% 30%,#FFE08A,#FFB238 60%,#FF8A00);
+border-radius:50% 50% 50% 50% / 65% 65% 35% 35%;
+opacity:0;
+animation:flameIn .3s 2.5s forwards,flicker 1.4s 2.8s infinite;
+
+}
+
+.cake-text{
+
+text-align:center;
+font-family:"Comic Sans MS";
+opacity:0;
+animation:fadeUp .6s 3s forwards;
+}
+
+.cake-greeting{
+
+font-size:20px;
+font-style:italic;
+color:#527D57;
+
+}
+
+.cake-name{
+
+font-size:32px;
+color:#153B18;
+margin-top:4px;
+
+}
+
+.continue-btn{
+
+margin-top:15px;
+padding:12px 26px;
+border:none;
+border-radius:15px;
+background:#527D57;
+color:#fff;
+font-size:16px;
+cursor:pointer;
+opacity:0;
+pointer-events:none;
+transition:opacity .5s;
+}
+
+.continue-btn:hover{
+
+background:#153B18;
+
+}
+
+.continue-btn.show{
+
+opacity:1;
+
+pointer-events:auto;
+
+}
+
+@keyframes growUp{
+
+from{opacity:0;transform:scaleY(0);}
+to{opacity:1;transform:scaleY(1);}
+
+}
+
+@keyframes popIn{
+
+from{opacity:0;transform:scale(.5);}
+to{opacity:1;transform:scale(1);}
+
+}
+
+@keyframes flameIn{
+
+from{opacity:0;transform:scale(.3);}
+to{opacity:1;transform:scale(1);}
+
+}
+
+@keyframes flicker{
+
+0%,100%{transform:scale(1) rotate(0deg);}
+25%{transform:scale(1.05,.95) rotate(-3deg);}
+50%{transform:scale(.95,1.05) rotate(2deg);}
+75%{transform:scale(1.03,.97) rotate(-2deg);}
+
+}
+
+@keyframes fadeUp{
+
+from{opacity:0;transform:translateY(15px);}
+to{opacity:1;transform:translateY(0);}
+
+}
+
+/*---------------- Carta ----------------*/
+
+#notepadScreen{
+
+background:#B9EBC1;
+
+}
+
+.notepad{
+
+background: #DFF2E0;
+border:4px solid #153B18;
+padding:25px;
+border-radius:25px;
+width:90%;
+max-width:700px;
+line-height:1.6;
+font-family:"Comic Sans MS";
+}
+
+/*---------------- Destellos ----------------*/
+
+.sparkle{
+
+position:fixed;
+
+width:6px;
+height:6px;
+
+border-radius:50%;
+
+background:white;
+
+animation:blink 2s infinite;
+
+}
+
+@keyframes blink{
+
+0%,100%{
+
+opacity:.3;
+transform:scale(.4);
+
+}
+
+50%{
+
+opacity:1;
+transform:scale(1.5);
+
+}
+
+}
+
+/*---------------- Shake ----------------*/
+
+.shake{
+
+animation:shake .35s;
+
+}
+
+@keyframes shake{
+
+0%{transform:translateX(0);}
+20%{transform:translateX(-5px);}
+40%{transform:translateX(5px);}
+60%{transform:translateX(-5px);}
+80%{transform:translateX(5px);}
+100%{transform:translateX(0);}
+
+}
+
+h2{
+
+margin-bottom:15px;
+
+}
+
+p{
+
+text-align:center;
+
+}
+
+/*---------------- Responsive ----------------*/
+@media (max-width: 600px) {
+    /* Ajustes para el teclado */
+    .keypad {
+        grid-template-columns: repeat(3, 60px);
+        gap: 8px;
+    }
+    .key {
+        height: 55px;
+        font-size: 20px;
+    }
+    
+    /* Ajustes para el juego */
+    .game-box {
+        height: 50vh; /* En lugar de 420px fijos, usa el 50% del alto de la pantalla */
+        min-height: 300px;
+    }
+    #catchStar {
+        font-size: 50px; /* Estrella un poco más pequeña */
+    }
+
+    /* Ajustes para el pastel y textos */
+    .cake-scene {
+        transform: scale(0.9); /* Achica todo el pastel proporcionalmente */
+        margin-bottom: 0;
+    }
+    .cake-name {
+        font-size: 28px;
+    }
+
+    /* Ajustes para la carta */
+    .notepad {
+        padding: 15px;
+        font-size: 14px; /* Letra un poco más pequeña para que encaje mejor */
+        width: 95%;
+    }
+    .notepad h2 {
+        font-size: 20px;
+    }
+    .notepad p {
+        text-align: left; /* En móviles suele ser más fácil leer texto alineado a la izquierda */
+    }
+}
+
+</style>
+
+</head>
+<body>
+
+<!-------------------------------- PASSWORD -------------------------------->
+
+<div id="passwordScreen" class="screen password-screen active">
+
+<h2>🔒 Enter Password</h2>
+
+<div id="inputDisplay" class="input-display">••••</div>
+
+<div class="keypad">
+
+<button class="key" onclick="enterDigit('1')">1</button>
+<button class="key" onclick="enterDigit('2')">2</button>
+<button class="key" onclick="enterDigit('3')">3</button>
+
+<button class="key" onclick="enterDigit('4')">4</button>
+<button class="key" onclick="enterDigit('5')">5</button>
+<button class="key" onclick="enterDigit('6')">6</button>
+
+<button class="key" onclick="enterDigit('7')">7</button>
+<button class="key" onclick="enterDigit('8')">8</button>
+<button class="key" onclick="enterDigit('9')">9</button>
+
+<div></div>
+<button class="key" onclick="enterDigit('0')">0</button>
+<div></div>
+
+</div>
+
+</div>
+
+<!-------------------------------- JUEGO -------------------------------->
+
+<div id="gameScreen" class="screen game-screen">
+
+<h2>Primero agarra las estrellas fugaces</h2>
+
+<p>Porque sino no puedes pedir deseos :v</p>
+
+<div id="heartGame" class="game-box">
+
+<div class="score">
+Stars: <span id="score">0</span>/5
+</div>
+
+<button id="catchStar">🌠</button>
+
+</div>
+
+</div>
+
+<!-------------------------------- PASTEL -------------------------------->
+
+<div id="cakeScreen" class="screen cake-screen">
+
+<div class="cake-scene">
+
+<div class="candle">
+<div class="wick"></div>
+<div class="flame"></div>
+</div>
+
+<div class="frosting">
+<div class="drip d1"></div>
+<div class="drip d2"></div>
+<div class="drip d3"></div>
+<div class="drip d4"></div>
+<div class="drip d5"></div>
+</div>
+
+<div class="layer layer-mid"></div>
+<div class="layer layer-bottom"></div>
+
+<div class="plate"></div>
+
+</div>
+
+<div class="cake-text">
+<p class="cake-greeting">Feliz cumpleaños</p>
+<h2 class="cake-name">Samir!</h2>
+</div>
+
+<button id="toCardBtn" class="continue-btn">Ver mi carta 💌</button>
+
+</div>
+
+<!-------------------------------- CARTA -------------------------------->
+
+<div id="notepadScreen" class="screen">
+
+<div class="notepad">
+
+<h3>📅 06 Julio 2026</h3>
+
+<h2>💌 Sam! :3</h2>
+
+<p>El tiempo no perdona a nadie, ya eres un año más viejo xd</p>
+<p> </p>
+<p>Espero que este sea un cumpleaños memorable, que con el pasar de los años te guste más y más,</p>
+<p>que a pesar de estar lejos de quienes te quieren y quieres, sientas su cariño y buenos deseos,</p>
+<p>que con las nuevas personas que ahora forman parte de tu vida disfrutes tu día como nunca.</p>
+<p> </p>
+<p>Eres alguien digno de admirar, </p>
+<p>alguien que siempre da todo de sí y que no se rinde ante la adversidad,</p>
+<p>alguien que siempre está dispuesto a ayudar a los demás y que escucha sin juzgar,</p>
+<p>por eso y más, te deseo toda la felicidad del mundo,</p>
+<p>que encuentres todo aquello que buscas</p>
+<p>y que vivas feliz.</p>
+<p> </p>
+
+<p>No tenemos control sobre cómo será el camino en el futuro,</p>
+<p>no podemos decidir si el camino será fácil o no, pero podemos decidir si tomarlo o no;</p>
+<p>así que deseo que tengas éxito en cada uno de los que elijas.</p> 
+<p>Incluso si pasan muchos años y nuestros rumbos se alejan, ten por seguro que cuando me necesites estaré allí.</p>
+<p> </p>
+
+<p>
+¡Mil Felicidades!
+</p>
+<p>Mel</p>
+
+</div>
+
+</div>
+
+<script>
+
+const PASSWORD="0607";
+
+let input="";
+let score=0;
+
+const passwordScreen=document.getElementById("passwordScreen");
+const gameScreen=document.getElementById("gameScreen");
+const cakeScreen=document.getElementById("cakeScreen");
+const notepadScreen=document.getElementById("notepadScreen");
+const toCardBtn=document.getElementById("toCardBtn");
+
+const display=document.getElementById("inputDisplay");
+
+const star=document.getElementById("catchStar");
+const game=document.getElementById("heartGame");
+const scoreText=document.getElementById("score");
+
+let sparkleElements=[];
+
+/*---------------- Cambiar pantalla ----------------*/
+
+function showScreen(screen){
+
+document.querySelectorAll(".screen").forEach(s=>{
+
+s.classList.remove("active");
+
+});
+
+screen.classList.add("active");
+
+}
+
+/*---------------- Password ----------------*/
+
+function enterDigit(number){
+
+if(input.length<4){
+
+input+=number;
+
+display.textContent=input.padEnd(4,"•");
+
+}
+
+if(input.length==4){
+
+if(input===PASSWORD){
+
+showScreen(gameScreen);
+
+moveStar();
+
+createSparkles();
+
+}else{
+
+alert("Incorrect password");
+
+input="";
+
+display.textContent="••••";
+
+}
+
+}
+
+}
+
+/*---------------- Juego ----------------*/
+
+function moveStar(){
+
+    const maxX=game.clientWidth-star.offsetWidth;
+    const maxY=game.clientHeight-star.offsetHeight;
+
+    star.style.left=Math.max(0,Math.random()*maxX)+"px";
+    star.style.top=Math.max(0,Math.random()*maxY)+"px";
+
+}
+
+star.onclick=function(){
+
+    score++;
+    scoreText.textContent=score;
+
+    star.classList.add("shake");
+
+    setTimeout(()=>{
+        star.classList.remove("shake");
+    },300);
+
+    if(score>=5){
+
+        showScreen(cakeScreen);
+
+        removeSparkles();
+
+        setTimeout(()=>{
+
+            toCardBtn.classList.add("show");
+
+        },4000);
+
+    }else{
+
+        moveStar();
+
+    }
+
+}
+
+toCardBtn.onclick=function(){
+
+    showScreen(notepadScreen);
+
+}
+
+
+/*---------------- Destellos ----------------*/
+
+function createSparkles(){
+
+for(let i=0;i<35;i++){
+
+const s=document.createElement("div");
+
+s.className="sparkle";
+
+s.style.left=Math.random()*100+"vw";
+
+s.style.top=Math.random()*100+"vh";
+
+s.style.animationDelay=Math.random()*3+"s";
+
+document.body.appendChild(s);
+
+sparkleElements.push(s);
+
+}
+
+}
+
+function removeSparkles(){
+
+sparkleElements.forEach(s=>s.remove());
+
+sparkleElements=[];
+
+}
+
+</script>
+
+</body>
+</html>
